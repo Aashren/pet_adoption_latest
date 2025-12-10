@@ -1,0 +1,56 @@
+<!doctype html>
+<html ng-app="PetApp">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Adoption</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- AngularJS CDN (1.8) -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="MainCtrl as vm">
+  <header>
+    <h1>Pet Adoption</h1>
+    <p>Find your new best friend 🐾</p>
+  </header>
+
+  <main>
+    <section id="add-pet">
+      <h2>Add a Pet</h2>
+      <form ng-submit="vm.submitForm()" name="petForm" novalidate>
+        <input type="text" ng-model="vm.form.name" placeholder="Name" required />
+        <input type="number" ng-model="vm.form.age" placeholder="Age (years)" required />
+        <select ng-model="vm.form.type" required>
+          <option value="">Select type</option>
+          <option>Dog</option>
+          <option>Cat</option>
+          <option>Other</option>
+        </select>
+        <textarea ng-model="vm.form.description" placeholder="Short description"></textarea>
+        <label>
+          Image:
+          <input type="file" file-model="vm.form.imageFile" accept="image/*" />
+        </label>
+        <button type="submit">Add Pet</button>
+      </form>
+    </section>
+
+    <section id="pets-list">
+      <h2>Available Pets</h2>
+      <div id="pets-container">
+        <div ng-if="vm.loading">Loading…</div>
+        <div ng-if="!vm.loading && vm.pets.length === 0">No pets available.</div>
+        <div class="pet-card" ng-repeat="p in vm.pets track by p._id">
+          <strong>{{p.name}}</strong> <small>({{p.type}}, {{p.age}} yrs)</small>
+          <div ng-if="p.image"><img ng-src="{{p.image}}" alt="{{p.name}}" /></div>
+          <p>{{p.description}}</p>
+          <button ng-click="vm.adopt(p._id)">Adopt</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><small>Starter project — extend as needed.</small></footer>
+</body>
+</html>
